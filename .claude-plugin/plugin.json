@@ -1,0 +1,9 @@
+{
+  "name": "gmail-dual-account",
+  "description": "Search, read, and inventory two Gmail accounts side by side through Claude's Gmail connectors.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Kishan"
+  },
+  "keywords": ["gmail", "email", "connectors", "multi-account"]
+}
