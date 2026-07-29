@@ -1,9 +1,9 @@
 {
   "name": "gmail-dual-account",
-  "description": "Search, read, and inventory two Gmail accounts side by side through Claude's Gmail connectors.",
-  "version": "1.0.0",
+  "description": "Search, read, and inventory two Gmail accounts side by side through Claude's Gmail connectors, plus a Google Chat skill ready for when a Google Chat connector becomes available.",
+  "version": "1.1.0",
   "author": {
     "name": "Kishan"
   },
-  "keywords": ["gmail", "email", "connectors", "multi-account"]
+  "keywords": ["gmail", "email", "google chat", "connectors", "multi-account"]
 }

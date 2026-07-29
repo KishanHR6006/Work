@@ -22,10 +22,22 @@ labels — across two separately-connected Gmail accounts in one request.
 Results are always tagged with which account they came from — nothing is
 merged or deduped across accounts unless you ask for that explicitly.
 
+## Google Chat (not yet functional)
+
+Anthropic's connector directory does not currently offer a Google Chat MCP
+connector — only Gmail, Google Calendar, and Google Drive exist for Google.
+This plugin includes a `google-chat` skill and `/google-chat-search` command
+so the integration is ready to go the moment a connector is available; until
+then, asking about Google Chat will just report that it isn't supported yet.
+
 ## Contents
 
 - `.claude-plugin/plugin.json` — plugin manifest.
 - `skills/gmail-dual-inbox/SKILL.md` — the skill Claude uses to run
-  cross-account search, content retrieval, and label inventory.
+  cross-account Gmail search, content retrieval, and label inventory.
 - `commands/gmail-both-search.md` — `/gmail-both-search <query>` slash
-  command for quick searches.
+  command for quick Gmail searches.
+- `skills/google-chat/SKILL.md` — Google Chat skill, currently a stub
+  pending a connector (checks availability first, never fabricates results).
+- `commands/google-chat-search.md` — `/google-chat-search <query>` slash
+  command, same availability-check-first behavior.
