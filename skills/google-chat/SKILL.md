@@ -5,12 +5,21 @@ description: Search and read Google Chat spaces/messages once a Google Chat MCP 
 
 # Google Chat extraction
 
-## Status: no connector available yet
+## Status: no official connector, but a custom one exists in this repo
 
 As of now, Anthropic's connector directory does not include a Google Chat
 MCP connector (the Google connectors on offer are Gmail, Google Calendar,
 and Google Drive only — confirmed via `SearchMcpRegistry` with keywords
 `["google chat", "chat"]`, which returns no Google Chat result).
+
+This repo includes `google-chat-mcp-server/`, a self-hosted, single-user
+MCP server that talks to the Google Chat API directly and can be added to
+claude.ai as a **custom connector** (see its README for setup: Google Cloud
+OAuth client, a one-time local token bootstrap, and deployment). If the
+user has deployed it and added it as a custom connector, its tools will
+appear under whatever name they gave the connector (e.g.
+`mcp__google_chat__list_spaces`, `search_messages`, `send_message`, etc.) —
+check `ListConnectors` for the exact prefix before using it.
 
 Before attempting any step below, re-check availability:
 
