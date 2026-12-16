@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>MeetMate</title>
+<link rel="stylesheet" href="app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="screen">
+  <div class="top">
+    <div class="logo">M</div><div class="title">MeetMate</div><div class="spacer"></div>
+    <span class="pill grey" id="status">Idle</span>
+  </div>
+  <div class="tabs" id="tabs">
+    <div data-v="live" class="on">Live</div><div data-v="prep">Prep</div><div data-v="knowledge">Knowledge</div><div data-v="history">History</div><div data-v="settings" title="Settings">⚙</div>
+  </div>
+
+  <div class="body">
+    <!-- LIVE -->
+    <section class="view on" id="v-live">
+      <div class="seg" id="mode"><div data-m="tab" class="on">🖥 Meeting tab</div><div data-m="mic">🎙 Mic (onsite)</div></div>
+      <div class="card hidden" id="meetingBanner" style="padding:8px 12px;font-size:12.5px"></div>
+      <div id="setupHint" class="note hidden"></div>
+      <div class="card tr" id="trCard">
+        <div class="h">Transcript <span class="spacer"></span><span id="srcLabel" style="text-transform:none;font-weight:500"></span></div>
+        <div id="tr"><div class="empty">Press Start. Questions from the call get an answer here.</div></div>
+      </div>
+      <div class="card ans hidden" id="ans">
+        <div class="h">💡 Suggested answer</div>
+        <div class="qline" id="ansQ"></div>
+        <div class="bodytext" id="ansBody"></div>
+        <div class="src" id="ansSrc"></div>
+        <div class="acts" id="ansActs">
+          <div class="btn" data-a="copy">Copy</div><div class="btn" data-a="shorter">Shorter</div><div class="btn" data-a="detail">More detail</div><div class="btn" data-a="pin" title="Pin">📌</div>
+        </div>
+      </div>
+      <div class="err hidden" id="liveErr"></div>
+      <div class="card hidden" id="earlierCard">
+        <div class="h">Earlier in this call</div>
+        <div id="earlier"></div>
+      </div>
+    </section>
+
+    <!-- PREP -->
+    <section class="view" id="v-prep">
+      <div class="card"><div class="h">Upcoming meetings</div><div id="meetings"></div></div>
+      <div class="card hidden" id="brief"></div>
+    </section>
+
+    <!-- KNOWLEDGE -->
+    <section class="view" id="v-knowledge">
+      <div class="card">
+        <div class="h">MoveInSync pack <span class="spacer"></span><span class="pill grey" id="packPill">None</span></div>
+        <div class="stat"><div><b id="stFacts">0</b><span>facts</span></div><div><b id="stEmails">0</b><span>emails</span></div><div><b id="stDocs">0</b><span>Drive docs</span></div></div>
+        <div style="font-size:12px;color:var(--muted);margin:8px 0" id="packInfo">No pack yet. Ask Claude to build your MeetMate pack, then import the file here.</div>
+        <div class="acts"><label class="btn pri" style="flex:1">⬆ Import pack<input type="file" id="packFile" accept=".json,application/json" hidden></label><div class="btn" style="flex:1" id="addNoteBtn">+ Add notes</div></div>
+      </div>
+      <div class="card hidden" id="noteForm">
+        <div class="field"><label>Topic</label><input class="inp" id="noteTopic" placeholder="e.g. Acme – billing"></div>
+        <div class="field"><label>Note (one fact per line becomes a separate fact)</label><textarea class="inp" id="noteText"></textarea></div>
+        <div class="acts"><div class="btn pri" id="noteSave">Save</div><div class="btn" id="noteCancel">Cancel</div></div>
+      </div>
+      <input class="search inp" id="factSearch" placeholder="🔍  Search facts… e.g. billing, HRMS">
+      <div class="card"><div class="h">Facts <span class="spacer"></span><span id="factCount" style="text-transform:none;font-weight:500"></span></div><div id="facts"></div></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="view" id="v-history">
+      <div class="card"><div id="sessions"></div></div>
+      <div class="card hidden" id="sessDetail"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="v-settings">
+      <div class="card">
+        <div class="h">Keys (stored only in this browser)</div>
+        <div class="field"><label>Claude API key (console.anthropic.com)</label><input class="inp" type="password" id="s-claudeKey" placeholder="sk-ant-…" autocomplete="off"></div>
+        <div class="field"><label>Deepgram key, for speech-to-text (console.deepgram.com)</label><input class="inp" type="password" id="s-deepgramKey" autocomplete="off"></div>
+        <div class="acts"><div class="btn" id="testKeys">Test Claude key</div><span id="testOut" style="font-size:12.5px;align-self:center"></span></div>
+      </div>
+      <div class="card">
+        <div class="h">Answers</div>
+        <div class="field"><label>Claude model</label><select class="inp" id="s-model"></select></div>
+        <div class="field"><label>Meeting language</label>
+          <select class="inp" id="s-language">
+            <option value="multi">English + Hindi and others (mixed)</option>
+            <option value="en">English only</option><option value="hi">Hindi only</option>
+          </select></div>
+        <div class="field"><label>Answer style</label><div class="seg" id="s-style"><div data-v="bullets">3 bullets</div><div data-v="line">1 line</div><div data-v="detailed">Detailed</div></div></div>
+        <div class="trow"><span>Auto-suggest when a question is heard</span><div class="toggle" data-k="autoSuggest"></div></div>
+        <div class="trow"><span>Ignore my own questions (tab mode)</span><div class="toggle" data-k="onlyOthers"></div></div>
+        <div class="trow"><span>Also transcribe my mic in tab mode</span><div class="toggle" data-k="includeMyMic"></div></div>
+        <div class="trow"><span>Keep screen awake while live</span><div class="toggle" data-k="keepAwake"></div></div>
+      </div>
+      <div class="note">⚠ Call audio goes to Deepgram and the text goes to Claude. Check that client and company rules allow this before you press Start.</div>
+    </section>
+  </div>
+
+  <div class="foot" id="foot">
+    <div class="btn pri big" id="startBtn">▶ Start</div>
+    <div class="btn big" id="popBtn">⤢ Pop-out</div>
+    <div class="btn big" id="askBtn">✎ Ask</div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
