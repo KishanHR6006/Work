@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Knowledge packs contain company data: never commit them
+*-pack*.json
+!samples/sample-pack.json

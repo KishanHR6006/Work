@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "generated": "2026-12-15T09:00:00Z",
+  "account": "sample@example.com",
+  "stats": { "emails": 3, "docs": 2 },
+  "facts": [
+    { "id": "f1", "topic": "Safety", "text": "SAMPLE: SOS in the employee app alerts the command centre and the site transport desk together; the GPS trail is logged.", "source": { "type": "email", "title": "Sample – SOS SOP" } },
+    { "id": "f2", "topic": "Integrations", "text": "SAMPLE: Roster sync with SuccessFactors and Workday by nightly file or API.", "source": { "type": "doc", "title": "Sample – Integration Guide" } },
+    { "id": "f3", "topic": "Billing", "text": "SAMPLE: Billing per trip or per km with a monthly invoice and trip-level backup.", "source": { "type": "email", "title": "Sample – Billing model" } }
+  ],
+  "meetings": [
+    { "title": "Sample client – rollout review", "start": "2030-01-01T11:30:00+05:30", "mode": "Online · Teams", "attendees": ["Client lead"], "brief": "SAMPLE brief: client asked about SOS and billing.", "likely_questions": ["How does SOS escalation work?"], "sources": [{ "type": "email", "title": "Sample – proposal" }] }
+  ]
+}

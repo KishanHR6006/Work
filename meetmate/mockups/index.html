@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MeetMate – UI mockups</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#ffffff; --ink:#16181d; --muted:#6b7280; --line:#e6e8ec;
+    --brand:#4f46e5; --brand-soft:#eef0ff; --live:#e11d48; --ok:#059669; --ok-soft:#e8f7f1;
+    --warn-soft:#fff7e6; --warn:#b45309; --r:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px;background:#dfe3ea;font:14px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
+  .row{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .label{font-weight:600;color:#475569;margin:0 0 8px;font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+  .screen{width:380px;height:720px;background:var(--bg);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(15,23,42,.15);border:1px solid #cfd5df}
+  .top{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:10px}
+  .logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+  .title{font-weight:700;font-size:15px}
+  .spacer{flex:1}
+  .pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+  .pill.live{background:#ffe4ea;color:var(--live)}
+  .pill.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--live);margin-right:6px;vertical-align:1px}
+  .pill.ok{background:var(--ok-soft);color:var(--ok)}
+  .pill.grey{background:#eef0f3;color:var(--muted)}
+  .tabs{display:flex;background:var(--panel);border-bottom:1px solid var(--line);padding:0 6px}
+  .tabs div{flex:1;text-align:center;padding:9px 0;font-size:12.5px;color:var(--muted);font-weight:500;border-bottom:2px solid transparent}
+  .tabs .on{color:var(--brand);border-color:var(--brand);font-weight:600}
+  .body{flex:1;overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:10px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+  .h{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .seg{display:flex;background:#eef0f3;border-radius:9px;padding:3px}
+  .seg div{flex:1;text-align:center;padding:6px 0;border-radius:7px;font-size:12.5px;color:var(--muted);font-weight:500}
+  .seg .on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .tr p{margin:0 0 7px;font-size:13px}
+  .tr b{font-weight:600}
+  .tr .them{color:#0f766e}
+  .tr .me{color:var(--brand)}
+  .tr .q{background:#fff8db;border-radius:6px;padding:3px 6px;margin-left:-6px}
+  .tr .faint{color:#9ca3af}
+  .ans{border:1.5px solid #c7cbff;background:linear-gradient(180deg,#f7f7ff,#fff)}
+  .ans .h{color:var(--brand)}
+  .ans ul{margin:4px 0 8px;padding-left:18px}
+  .ans li{margin-bottom:4px;font-size:13.5px}
+  .qline{font-size:12px;color:var(--muted);margin-bottom:4px}
+  .src{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+  .chip{font-size:11.5px;background:#f1f3f6;border:1px solid var(--line);border-radius:7px;padding:3px 7px;color:#374151;white-space:nowrap}
+  .chip.mail::before{content:"✉ ";color:#dc2626}
+  .chip.doc::before{content:"▤ ";color:#2563eb}
+  .chip.note::before{content:"✎ ";color:#7c3aed}
+  .acts{display:flex;gap:6px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:500;color:#374151;text-align:center}
+  .btn.pri{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:600}
+  .btn.stop{background:var(--live);color:#fff;border-color:var(--live);font-weight:600}
+  .btn.big{padding:11px 0;font-size:14px;flex:1}
+  .foot{background:var(--panel);border-top:1px solid var(--line);padding:10px 12px;display:flex;gap:8px}
+  .meter{display:flex;gap:2px;align-items:center;height:14px}
+  .meter i{display:block;width:3px;background:var(--ok);border-radius:2px}
+  .prev{font-size:12.5px;color:#374151;padding:8px 0;border-top:1px solid var(--line)}
+  .prev:first-of-type{border-top:0;padding-top:0}
+  .prev .qq{font-weight:600;margin-bottom:2px}
+  .note{font-size:11.5px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:7px 9px}
+  .kv{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid var(--line)}
+  .kv:first-child{border-top:0}
+  .kv span:first-child{color:var(--muted)}
+  .search{border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:#9ca3af;background:#fff;font-size:13px}
+  .fact{font-size:12.8px;padding:8px 0;border-top:1px solid var(--line)}
+  .fact:first-child{border-top:0;padding-top:0}
+  .fact .s{margin-top:4px}
+  .tag{font-size:11px;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:2px 6px;margin-right:4px}
+  .stat{display:flex;gap:8px}
+  .stat div{flex:1;background:#f7f8fa;border-radius:9px;padding:8px;text-align:center}
+  .stat b{display:block;font-size:18px}
+  .stat span{font-size:11px;color:var(--muted)}
+  .meet{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+  .meet:first-child{border-top:0;padding-top:0}
+  .time{font-weight:700;font-size:12.5px;width:46px;color:var(--brand)}
+  .meet .t{font-weight:600;font-size:13px}
+  .meet .m{font-size:12px;color:var(--muted)}
+  .lq li{font-size:12.8px;margin-bottom:5px}
+  .field{margin-bottom:10px}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:500}
+  .input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;font-size:13px;display:flex;justify-content:space-between}
+  .toggle{width:34px;height:20px;border-radius:999px;background:var(--brand);position:relative}
+  .toggle::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+  .toggle.off{background:#cbd2dc}
+  .toggle.off::after{right:auto;left:2px}
+  .trow{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:7px 0;border-top:1px solid var(--line)}
+  .trow:first-child{border-top:0}
+  .sess{padding:9px 0;border-top:1px solid var(--line)}
+  .sess:first-child{border-top:0;padding-top:0}
+  .sess .t{font-weight:600;font-size:13px}
+  .sess .m{font-size:12px;color:var(--muted)}
+
+  /* phone */
+  .phone{width:390px;height:800px;border-radius:44px;background:#111;padding:12px;box-shadow:0 12px 34px rgba(15,23,42,.3)}
+  .phone .screen{width:100%;height:100%;border-radius:34px;border:0;box-shadow:none}
+  .status{height:34px;background:var(--panel);display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:600}
+  .onsite{background:#0f172a;color:#fff;border-radius:var(--r);padding:12px;display:flex;align-items:center;gap:10px}
+  .onsite .dot{width:36px;height:36px;border-radius:50%;background:#e11d48;display:grid;place-items:center;font-size:16px}
+  .ans.lg li{font-size:15px}
+
+  /* popout */
+  .desk{width:820px;height:460px;border-radius:12px;background:#1f2937;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.25)}
+  .call{position:absolute;inset:0 0 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:40px 10px 50px}
+  .call div{background:#374151;border-radius:8px;display:grid;place-items:center;color:#9ca3af;font-size:13px}
+  .callbar{position:absolute;bottom:0;left:0;right:0;height:44px;background:#111827;display:flex;align-items:center;justify-content:center;gap:10px}
+  .callbar span{width:30px;height:30px;border-radius:50%;background:#374151}
+  .callbar span.r{background:#dc2626}
+  .tabbar{position:absolute;top:0;left:0;right:0;height:32px;background:#e5e7eb;display:flex;align-items:center;padding:0 10px;font-size:12px;color:#374151;gap:8px}
+  .tabbar b{background:#fff;padding:5px 12px;border-radius:8px 8px 0 0;font-weight:500}
+  .shared{position:absolute;z-index:2;top:40px;left:14px;font-size:11px;background:#16a34a;color:#fff;padding:3px 8px;border-radius:6px}
+  .pip{position:absolute;right:18px;top:60px;width:300px;background:#fff;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45);overflow:hidden}
+  .pip .top{padding:8px 10px}
+  .pip .body{padding:10px}
+</style>
+</head>
+<body>
+
+<!-- 1. LIVE (extension side panel, online call) -->
+<div class="row">
+<div>
+<p class="label">1 · Live — online call (side panel)</p>
+<div class="screen" id="s-live">
+  <div class="top"><div class="logo">M</div><div class="title">MeetMate</div><div class="spacer"></div><span class="pill live">LIVE 12:04</span></div>
+  <div class="tabs"><div class="on">Live</div><div>Prep</div><div>Knowledge</div><div>History</div><div>⚙</div></div>
+  <div class="body">
+    <div class="seg"><div class="on">🖥 Meeting tab</div><div>🎙 Mic (onsite)</div></div>
+    <div class="card tr">
+      <div class="h">Transcript <span class="spacer"></span><span class="meter"><i style="height:5px"></i><i style="height:11px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:6px"></i></span></div>
+      <p class="faint"><b>Rahul (Client):</b> We currently run 40 routes across two sites…</p>
+      <p><b class="me">You:</b> Got it, and the night shift is the bigger one?</p>
+      <p><b class="them">Rahul (Client):</b> Yes. <span class="q">How does the SOS escalation work for women employees on night drops?</span></p>
+    </div>
+    <div class="card ans">
+      <div class="h">💡 Suggested answer</div>
+      <div class="qline">Q: SOS escalation for women on night drops</div>
+      <ul>
+        <li>SOS in the employee app alerts the command centre and the site's transport desk together.</li>
+        <li>Command centre calls the employee and the driver; escort or security is sent if needed.</li>
+        <li>Every SOS is logged with the GPS trail for the audit report.</li>
+      </ul>
+      <div class="src"><span class="chip mail">SOS SOP – Mar 2026</span><span class="chip doc">Women Safety Deck</span></div>
+      <div class="acts"><div class="btn">Copy</div><div class="btn">Shorter</div><div class="btn">More detail</div><div class="btn">📌</div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="btn stop big">■ Stop</div><div class="btn big">⤢ Pop-out</div><div class="btn big">✎ Ask</div></div>
+</div>
+</div>
+
+<!-- 2. KNOWLEDGE -->
+<div>
+<p class="label">2 · Knowledge (MoveInSync pack)</p>
+<div class="screen" id="s-knowledge">
+  <div class="top"><div class="logo">M</div><div class="title">MeetMate</div><div class="spacer"></div><span class="pill grey">Idle</span></div>
+  <div class="tabs"><div>Live</div><div>Prep</div><div class="on">Knowledge</div><div>History</div><div>⚙</div></div>
+  <div class="body">
+    <div class="card">
+      <div class="h">MoveInSync pack <span class="spacer"></span><span class="pill ok">Up to date</span></div>
+      <div class="stat"><div><b>640</b><span>facts</span></div><div><b>300</b><span>emails</span></div><div><b>40</b><span>Drive docs</span></div></div>
+      <div style="font-size:12px;color:var(--muted);margin:8px 0">Built by Claude from kishan.hr@moveinsync.com · 15 Dec 2026</div>
+      <div class="acts"><div class="btn pri" style="flex:1">⬆ Import new pack</div><div class="btn" style="flex:1">+ Add notes</div></div>
+    </div>
+    <div class="search">🔍  Search facts… e.g. "billing", "HRMS"</div>
+    <div class="card" style="flex:1">
+      <div class="h">Facts</div>
+      <div class="fact"><span class="tag">Safety</span>SOS alerts the command centre and the site's transport desk together; the GPS trail is logged.<div class="s"><span class="chip mail">SOS SOP – Mar 2026</span></div></div>
+      <div class="fact"><span class="tag">Integrations</span>Roster sync with SuccessFactors and Workday: nightly file or API.<div class="s"><span class="chip doc">Integration Guide v4</span></div></div>
+      <div class="fact"><span class="tag">Billing</span>Billing per trip or per km; monthly invoice with a trip-level backup sheet.<div class="s"><span class="chip mail">Re: Billing model – Acme</span></div></div>
+      <div class="fact"><span class="tag">Go-live</span>Typical implementation: 4–6 weeks, from kickoff to hypercare.<div class="s"><span class="chip doc">Implementation Playbook</span></div></div>
+      <div class="fact"><span class="tag">Notes</span>Client prefers Hindi/English mixed comms for drivers.<div class="s"><span class="chip note">My note</span></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 3. PREP -->
+<div>
+<p class="label">3 · Meeting prep</p>
+<div class="screen" id="s-prep">
+  <div class="top"><div class="logo">M</div><div class="title">MeetMate</div><div class="spacer"></div><span class="pill grey">Idle</span></div>
+  <div class="tabs"><div>Live</div><div class="on">Prep</div><div>Knowledge</div><div>History</div><div>⚙</div></div>
+  <div class="body">
+    <div class="card">
+      <div class="h">Today</div>
+      <div class="meet"><div class="time">11:30</div><div><div class="t">Acme Corp – Night shift rollout</div><div class="m">Online · Teams · Rahul, Priya (Acme)</div></div></div>
+      <div class="meet"><div class="time">15:00</div><div><div class="t">Globex – Site visit, Whitefield</div><div class="m">Onsite · Facility + Admin team</div></div></div>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="h">Brief · Acme Corp</div>
+      <div style="font-size:12.8px;margin-bottom:8px">Last thread (9 Dec): Acme asked about SOS escalation and the billing for 40 routes. A proposal was sent on 11 Dec.</div>
+      <div class="h" style="margin-top:6px">Likely questions</div>
+      <ul class="lq" style="padding-left:18px;margin:0 0 8px">
+        <li>How does SOS escalation work at night?</li>
+        <li>Per-trip vs per-km billing: which is cheaper for us?</li>
+        <li>How long to go live for the second site?</li>
+        <li>Can drivers get the app in Kannada?</li>
+      </ul>
+      <div class="src"><span class="chip mail">Re: Acme proposal</span><span class="chip mail">SOS SOP – Mar 2026</span></div>
+      <div class="btn pri" style="margin-top:4px">▶ Start this meeting</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="row" style="margin-top:32px">
+<!-- 4. HISTORY -->
+<div>
+<p class="label">4 · History</p>
+<div class="screen" id="s-history">
+  <div class="top"><div class="logo">M</div><div class="title">MeetMate</div><div class="spacer"></div><span class="pill grey">Idle</span></div>
+  <div class="tabs"><div>Live</div><div>Prep</div><div>Knowledge</div><div class="on">History</div><div>⚙</div></div>
+  <div class="body">
+    <div class="search">🔍  Search past calls</div>
+    <div class="card">
+      <div class="sess"><div class="t">Acme Corp – Night shift rollout</div><div class="m">Today 11:30 · 42 min · 6 answers · Online</div></div>
+      <div class="sess"><div class="t">Globex – Site visit</div><div class="m">Yesterday 15:00 · 1 h 10 min · 9 answers · Onsite (phone)</div></div>
+      <div class="sess"><div class="t">Internal stand-up</div><div class="m">Yesterday 9:30 · 15 min · 2 answers · Online</div></div>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="h">Acme Corp · Q&amp;A</div>
+      <div class="prev"><div class="qq">How does SOS escalation work?</div>SOS alerts the command centre and the transport desk together…</div>
+      <div class="prev"><div class="qq">Do you integrate with our HRMS?</div>Yes: SuccessFactors / Workday roster sync…</div>
+      <div class="prev"><div class="qq">Go-live time for the second site?</div>4–6 weeks; reuses site 1 config…</div>
+      <div class="acts" style="margin-top:8px"><div class="btn" style="flex:1">Copy transcript</div><div class="btn" style="flex:1">Export .txt</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 5. SETTINGS -->
+<div>
+<p class="label">5 · Settings</p>
+<div class="screen" id="s-settings">
+  <div class="top"><div class="logo">M</div><div class="title">MeetMate</div><div class="spacer"></div><span class="pill grey">Idle</span></div>
+  <div class="tabs"><div>Live</div><div>Prep</div><div>Knowledge</div><div>History</div><div class="on">⚙</div></div>
+  <div class="body">
+    <div class="card">
+      <div class="h">Keys (stored only in this browser)</div>
+      <div class="field"><label>Claude API key</label><div class="input"><span>sk-ant-••••••••••3f2a</span><span style="color:var(--ok)">✓</span></div></div>
+      <div class="field" style="margin-bottom:0"><label>Deepgram key (speech-to-text)</label><div class="input"><span>••••••••••91bc</span><span style="color:var(--ok)">✓</span></div></div>
+    </div>
+    <div class="card">
+      <div class="h">Answers</div>
+      <div class="field"><label>Meeting language</label><div class="input"><span>English + Hindi (mixed)</span><span>▾</span></div></div>
+      <div class="field"><label>Answer style</label><div class="seg"><div class="on">3 bullets</div><div>1 line</div><div>Detailed</div></div></div>
+      <div class="trow"><span>Auto-suggest when a question is heard</span><div class="toggle"></div></div>
+      <div class="trow"><span>Only answer client's questions</span><div class="toggle off"></div></div>
+      <div class="trow"><span>Keep screen awake (phone)</span><div class="toggle"></div></div>
+    </div>
+    <div class="note">⚠ Call audio goes to Deepgram and the text goes to Claude. Check that client and company rules allow this before you press Start.</div>
+  </div>
+</div>
+</div>
+
+<!-- 6. PHONE ONSITE -->
+<div>
+<p class="label">6 · Phone — onsite meeting</p>
+<div class="phone" id="s-phone">
+<div class="screen">
+  <div class="status"><span>3:02</span><span>●●● 5G ▮</span></div>
+  <div class="top"><div class="logo">M</div><div class="title">MeetMate</div><div class="spacer"></div><span class="pill live">LIVE 02:18</span></div>
+  <div class="body">
+    <div class="onsite"><div class="dot">🎙</div><div><div style="font-weight:600">Onsite · Globex site visit</div><div style="font-size:12px;color:#cbd5e1">Listening with phone mic · screen stays on</div></div></div>
+    <div class="card tr">
+      <div class="h">Transcript</div>
+      <p class="faint"><b>Admin head:</b> Our cabs come from three vendors right now…</p>
+      <p><b class="them">Admin head:</b> <span class="q">Can your system handle multiple vendors and bill each one separately?</span></p>
+    </div>
+    <div class="card ans lg" style="flex:1">
+      <div class="h">💡 Suggested answer</div>
+      <ul>
+        <li>Yes, it supports many vendors per site.</li>
+        <li>Trips are tagged by vendor, so each vendor gets its own invoice and backup sheet.</li>
+        <li>The vendor scorecard compares on-time %, no-shows and complaints.</li>
+      </ul>
+      <div class="src"><span class="chip doc">Vendor Mgmt Module</span><span class="chip mail">Re: Multi-vendor billing</span></div>
+    </div>
+  </div>
+  <div class="foot"><div class="btn stop big">■ Stop</div><div class="btn big">✎ Ask</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 7. POPOUT -->
+<div class="row" style="margin-top:32px">
+<div>
+<p class="label">7 · Pop-out window while presenting (share "This tab" only: the pop-out doesn't appear in the share)</p>
+<div class="desk" id="s-popout">
+  <div class="tabbar"><b>Microsoft Teams – Acme sync</b><span>Proposal.pptx</span></div>
+  <div class="shared">● Sharing this tab</div>
+  <div class="call"><div>Rahul (Acme)</div><div>Priya (Acme)</div><div>You</div><div>Shared slide</div></div>
+  <div class="callbar"><span></span><span></span><span class="r"></span><span></span></div>
+  <div class="pip">
+    <div class="top"><div class="logo" style="width:20px;height:20px;font-size:11px">M</div><div class="title" style="font-size:13px">MeetMate</div><div class="spacer"></div><span class="pill live">LIVE</span></div>
+    <div class="body">
+      <div class="qline">Q: Go-live time for the second site?</div>
+      <ul style="margin:4px 0 6px;padding-left:18px;font-size:13px">
+        <li>4–6 weeks; reuses the site 1 setup.</li>
+        <li>Driver onboarding runs in parallel.</li>
+      </ul>
+      <div class="src" style="margin:0"><span class="chip doc">Implementation Playbook</span></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+</body>
+</html>
